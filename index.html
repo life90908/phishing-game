@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيّاد التصيّد | Phishing Hunter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1029;--card:#111a3b;--card2:#0e1633;--bd:#25306a;--tx:#e9edff;--mu:#9ba8da;--ac:#4fc3ff;--ac2:#7b6cf0;--ok:#2fd48a;--no:#ff5d73;--wr:#ffc857}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,#17306b 0,transparent 60%),radial-gradient(800px 500px at 100% 100%,#3a1b6b 0,transparent 55%),var(--bg);line-height:1.7}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--wr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--ac);font-size:18px;direction:ltr}
+.pill{border:1px solid var(--bd);border-radius:99px;padding:5px 14px;color:var(--mu);font-size:14px}
+.hero{text-align:center;margin:10px 0 20px}
+.hero .ic{font-size:54px;line-height:1}
+.hero h1{margin:6px 0 2px;font-size:44px;font-weight:800;direction:ltr}
+.hero p{margin:0;color:var(--mu);font-size:18px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:22px}
+.hidden{display:none!important}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">CYBER CHALLENGE 🛡️</div>
+    <div class="pill">لعبة توعوية تفاعلية</div>
+  </div>
+  <div class="hero">
+    <div class="ic">🎣</div>
+    <h1>Phishing Hunter</h1>
+    <p>صيّاد التصيّد — هل تستطيع كشف الرسائل الاحتيالية؟</p>
+  </div>
+
+<style>
+.lbl{display:block;margin:14px 0 8px;font-weight:700}
+.inp{width:100%;background:var(--card2);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:13px 15px;font-size:17px;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card2);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:10px 18px;font-size:16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,#1e88d6,#6d63e0);border-color:transparent;font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:20px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#1e90d8,#7b6cf0);margin-top:18px}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:var(--card2);border:1px solid var(--bd);font-weight:700;font-size:17px;margin-top:10px}
+.note{color:var(--mu);font-size:14px;margin-top:10px}
+.lb{margin-top:22px;border-top:1px solid var(--bd);padding-top:14px}
+.lb h3{margin:0 0 8px;font-size:18px}
+.lb ol{margin:0;padding:0;list-style:none}
+.lb li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--card2);margin-bottom:6px}
+.lb li b{color:var(--wr)}
+.tiny{background:none;border:0;color:var(--mu);font-size:13px;cursor:pointer;text-decoration:underline;padding:4px 0}
+</style>
+  <section id="start" class="panel">
+    <label class="lbl" for="pname">اسم اللاعب (اختياري)</label>
+    <input id="pname" class="inp" maxlength="18" placeholder="اكتب اسمك لتظهر في لوحة المتصدرين" autocomplete="off">
+    <span class="lbl">عدد المهام في الجولة</span>
+    <div class="chips" id="lenChips" role="group" aria-label="عدد المهام"></div>
+    <span class="lbl">خيارات</span>
+    <div class="chips"><button class="chip" id="timerChip" aria-pressed="true">⏱️ المؤقّت مفعّل</button></div>
+    <button class="btn" id="go">ابدأ الصيد 🎯</button>
+    <p class="note" id="bankNote"></p>
+    <div class="lb"><h3>🏆 لوحة المتصدرين <span class="note" id="lbLen"></span></h3><ol id="lbList"></ol>
+      <button class="tiny" id="lbReset">مسح اللوحة</button></div>
+  </section>
+
+<style>
+.stat{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:18px;font-weight:700}
+.bar{height:11px;border-radius:99px;background:#1c2652;overflow:hidden;margin-bottom:6px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fc3ff,#8b78ff);transition:width .3s}
+.bar.t>i{background:linear-gradient(90deg,#2fd48a,#ffc857 60%,#ff5d73);transition:width .1s linear}
+.msg{margin-top:14px;border:1px solid var(--bd);border-radius:20px;padding:18px;background:var(--card2)}
+.tag{display:inline-block;border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:2px 12px;font-size:13px;direction:ltr}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mh strong{font-size:18px}
+.row small{color:var(--mu);display:block;margin-top:8px}
+.row b{display:block;font-size:19px}
+.row span{display:block;font-size:19px}
+.body{margin:14px 0 4px;font-size:19px}
+.att{display:inline-flex;gap:8px;align-items:center;background:#1b2552;border:1px dashed var(--bd);border-radius:12px;padding:7px 12px;margin-top:8px;direction:ltr}
+.lnk{background:#15204a;border-radius:12px;padding:13px 16px;color:var(--ac);font-size:18px;direction:ltr;text-align:left;word-break:break-all}
+.ctx{margin-top:12px;background:#1d2a5c;border-radius:12px;padding:8px 12px;color:#cfe0ff;font-size:15px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.a{border:2px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:18px;padding:16px 8px;font-size:20px;font-weight:800;cursor:pointer}
+.a small{display:block;font-weight:400;color:var(--mu);font-size:13px}
+.a.s:hover:not(:disabled){border-color:var(--ok)}
+.a.p:hover:not(:disabled){border-color:var(--no)}
+.a:disabled{cursor:default;opacity:.55}
+.a.pick{opacity:1;border-width:3px}
+.fb{margin-top:16px;border:1px solid var(--ok);border-radius:18px;padding:16px;background:#0e2230}
+.fb.bad{border-color:var(--no);background:#2a1426}
+.fb h3{margin:0 0 4px;font-size:21px}
+.fb p{margin:6px 0}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.flags span{background:#3a1a2e;color:#ffb3c0;border-radius:99px;padding:3px 12px;font-size:14px}
+.tip{color:var(--mu)}
+.foot{text-align:center;color:var(--mu);font-size:14px;margin-top:20px}
+</style>
+  <section id="game" class="panel hidden">
+    <div class="stat"><span id="stTask"></span><span id="stScore"></span></div>
+    <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="bar t" id="tbarWrap" aria-hidden="true"><i id="tbar" style="width:100%"></i></div>
+    <article class="msg" id="msg" aria-live="polite"></article>
+    <div class="ans" id="ans">
+      <button class="a s" id="bSafe">✅ آمنة<small>رسالة سليمة</small></button>
+      <button class="a p" id="bPhish">🎣 احتيال<small>رسالة تصيّد</small></button>
+    </div>
+    <div id="fb" aria-live="assertive"></div>
+    <button class="btn hidden" id="next">المهمة التالية ←</button>
+  </section>
+
+<style>
+.big{font-size:60px;font-weight:800;text-align:center;margin:0;color:var(--wr)}
+.rank{text-align:center;font-size:24px;font-weight:800;margin:0 0 4px}
+.sub{text-align:center;color:var(--mu);margin:0 0 14px}
+.miss{margin-top:16px}
+.miss h3{margin:0 0 8px}
+.miss div{background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:16px}
+.miss em{font-style:normal;color:var(--no);font-weight:700}
+.sv{display:flex;gap:8px;margin-top:12px}
+.sv .inp{flex:1}
+.sv .btn{width:auto;margin:0;padding:10px 20px;font-size:17px}
+</style>
+  <section id="result" class="panel hidden">
+    <p class="big" id="rScore"></p>
+    <p class="rank" id="rRank"></p>
+    <p class="sub" id="rSub"></p>
+    <div class="miss" id="rMiss"></div>
+    <button class="btn" id="again">جولة جديدة بأسئلة مختلفة 🔄</button>
+    <button class="btn sec" id="newp">لاعب جديد</button>
+  </section>
+
+  <p class="foot">تنبيه: الرسائل والنطاقات أمثلة تعليمية وهمية. لا تفتح روابط مشبوهة حقيقية ولا تُدخل بياناتك فيها.</p>
+</div>
+
+<script>
+"use strict";
+/* ===== بنك الأسئلة =====
+ ch: القناة، f: المرسل، s: الموضوع، b: النص، l: الرابط، a: المرفق، x: سياق، p: 1 احتيال / 0 آمنة
+ w: التفسير، g: علامات الخطر، t: النصيحة
+ القوالب: {bank} {bank:s} {ship} {tel} {shop} {stream} تُستبدل بأسماء/نطاقات وهمية، و{code} {amt} {n} عشوائية في كل مرة */
+const POOLS={
+  bank:[["بنك الواحة","oasisbank"],["بنك النخيل","nakheelbank"],["بنك الخليج الأول","gulf1bank"],["بنك الأفق","ufqbank"]],
+  ship:[["سريع للشحن","fastship"],["أمان إكسبرس","amanex"],["بريد الواحة السريع","oasisparcel"],["نقل الشرق","sharqmove"]],
+  tel:[["اتصال بلس","etisalplus"],["نجمة موبايل","najmamobile"],["أفق للاتصالات","ufqtel"]],
+  shop:[["سوق المدينة","souqcity"],["متجر الريف","rifstore"],["مول النخيل","nakheelmall"],["بازار الخليج","gulfbazaar"]],
+  stream:[["منصة سينما+","cinemaplus"],["تلفاز الغد","tvghad"],["موسيقى الواحة","oasismusic"]]
+};
+const NAMES=["أحمد","سالم","مريم","خالد","فاطمة","ناصر","هدى","يوسف","أمل","سعيد","ليلى","حمد"];
+const AMTS=[15,25,40,60,85,120,250,300];
+const ITEMS=[
+/* ---------- احتيال ---------- */
+{ch:"email",p:1,f:"الدعم الفني <support@{bank:s}-alerts.example>",s:"عاجل: سيتم تجميد حسابك خلال 24 ساعة",b:"عزيزي العميل، رصدنا نشاطاً غير معتاد على حسابك. أكّد بياناتك الآن وإلا سنغلق الحساب نهائياً.",l:"{bank:s}-verify.example/login",w:"المرسل والرابط ليسا النطاق الرسمي للبنك، والرسالة تهدّدك وتستعجلك وتخاطبك بتحية عامة.",g:["استعجال وتهديد","نطاق غير رسمي","تحية عامة"],t:"لا تضغط من الرسالة؛ افتح تطبيق البنك بنفسك أو اتصل بالرقم المطبوع على بطاقتك."},
+{ch:"sms",p:1,f:"{ship}",b:"طردك رقم {code} معلّق بسبب رسوم جمركية {amt} ر.ع. ادفعها الآن وإلا سيُعاد للمرسل.",l:"{ship:s}-pay.example/p",w:"رسوم مفاجئة ورابط دفع غريب مع تهديد بإعادة الطرد: أسلوب شائع في التصيّد.",g:["رسوم مفاجئة","رابط دفع غريب","تهديد"],t:"تتبّع طردك من التطبيق الرسمي لشركة الشحن وليس من رابط في رسالة."},
+{ch:"wa",p:1,f:"رقم غير محفوظ (+968 9•• ••• ••)",b:"مبروك! ربحت 500 ر.ع في سحب {shop}. أرسل رمز التحقق الذي وصلك الآن لنحوّل لك الجائزة.",w:"رمز التحقق هو مفتاح حسابك. من يطلبه منك يريد الاستيلاء على حسابك، والجائزة وهمية.",g:["جائزة لم تشارك فيها","طلب رمز تحقق","رقم مجهول"],t:"لا تشارك رمز التحقق مع أي شخص مهما كانت الحجة."},
+{ch:"email",p:1,f:"الموارد البشرية <hr@company-payroll.example>",s:"جدول الرواتب المحدّث",b:"يرجى فتح الملف المرفق للاطلاع على تعديل راتبك هذا الشهر.",a:"الرواتب_2026.pdf.exe",w:"الامتداد الأخير .exe يعني برنامجاً تشغيلياً يتنكّر في هيئة PDF.",g:["امتداد مزدوج .pdf.exe","مرفق تنفيذي"],t:"انظر إلى الامتداد الأخير للملف دائماً، ولا تفتح ملفات exe أو scr أو html من مصدر غير موثوق."},
+{ch:"dm",p:1,f:"@support_copyright_team",b:"حسابك مخالف لحقوق النشر وسيُحذف خلال ساعة. قدّم اعتراضك الآن عبر الرابط.",l:"insta-appeal-center.example/form",w:"حساب غير رسمي ومهلة قصيرة ونموذج يطلب كلمة المرور: سرقة حسابات كلاسيكية.",g:["حساب غير رسمي","مهلة قصيرة","رابط خارجي"],t:"الاعتراضات الحقيقية تتم من إعدادات التطبيق نفسه."},
+{ch:"email",p:1,f:"مدير الكلية <dean.office@campus-mail.example>",s:"طلب عاجل وسرّي",b:"أنا في اجتماع ولا أستطيع الاتصال. اشترِ 5 بطاقات هدايا بقيمة 50 ر.ع وأرسل لي أرقامها الآن. سأعوّضك لاحقاً.",w:"انتحال شخصية مسؤول لطلب بطاقات هدايا بسرّية واستعجال، ونطاق المرسل ليس نطاق الجامعة.",g:["انتحال شخصية","استعجال وسرّية","طلب بطاقات هدايا"],t:"تحقق بمكالمة على رقم معروف لديك قبل أي طلب مالي."},
+{ch:"sms",p:1,f:"{tel}",b:"باقتك على وشك الانتهاء! جدّدها الآن واحصل على 50 جيجا مجاناً لمدة محدودة.",l:"{tel:s}-bonus.example",w:"عرض مبالغ فيه برابط على نطاق غير رسمي.",g:["عرض مبالغ فيه","نطاق غير رسمي"],t:"جدّد الباقات من تطبيق شركة الاتصالات الرسمي."},
+{ch:"email",p:1,f:"أمان الحساب <noreply@account-security-center.example>",s:"تنبيه أمني: تسجيل دخول من دولة أخرى",b:"سُجّل دخول إلى حسابك من جهاز غير معروف. إن لم تكن أنت، سجّل دخولك الآن لإلغاء الجلسة.",l:"account-security-center.example/revoke",w:"رسالة تخيفك لتدخل بياناتك في صفحة مزيفة. الجهة غير محددة والنطاق غريب.",g:["تخويف","جهة غير محددة","رابط تسجيل دخول"],t:"إن شككت، افتح موقع الخدمة بنفسك وغيّر كلمة المرور من هناك."},
+{ch:"wa",p:1,f:"{n} (رقم جديد)",b:"مرحباً، هذا رقمي الجديد لأن هاتفي انكسر 😅 أحتاج أن تحوّل لي {amt} ر.ع بشكل عاجل وسأعيدها غداً.",w:"المحتال ينتحل شخصية أحد معارفك من رقم جديد ويطلب مالاً بشكل عاجل.",g:["رقم جديد يدّعي أنه من معارفك","طلب مال عاجل"],t:"اتصل بصاحبك على رقمه القديم قبل التحويل."},
+{ch:"email",p:1,f:"فرص العمل <jobs@hire-fast.example>",s:"وظيفة عن بُعد براتب 1500 ر.ع أسبوعياً",b:"لا خبرة مطلوبة! أرسل صورة هويتك ورقم حسابك البنكي لتبدأ العمل اليوم.",w:"راتب غير واقعي وطلب بيانات الهوية والحساب فوراً: وظيفة وهمية لسرقة الهوية.",g:["راتب غير واقعي","طلب بيانات حساسة"],t:"الشركات الحقيقية لا تطلب بيانات حسابك قبل مقابلة وعقد رسمي."},
+{ch:"email",p:1,f:"{stream} <billing@{stream:s}-billing.example>",s:"تعذّر الدفع — سيتوقف اشتراكك",b:"حدّث بيانات بطاقتك خلال 12 ساعة وإلا سيُلغى اشتراكك.",l:"{stream:s}-billing.example/update",w:"نطاق الفواتير ليس النطاق الرسمي للخدمة، ومهلة قصيرة لدفعك للتسرّع.",g:["مهلة قصيرة","نطاق غير رسمي","طلب بيانات بطاقة"],t:"حدّث وسيلة الدفع من داخل التطبيق الرسمي فقط."},
+{ch:"sms",p:1,f:"{bank}",b:"تم خصم {amt} ر.ع من حسابك. إن لم تكن أنت، ألغِ العملية الآن.",l:"short.example/x{code}",w:"الرابط المختصر يخفي وجهته، والبنوك لا تطلب منك إلغاء عملية عبر رابط.",g:["رابط مختصر","طلب إجراء عاجل"],t:"لا تضغط روابط مختصرة في رسائل مالية؛ اتصل بالبنك من الرقم الرسمي."},
+{ch:"dm",p:1,f:"GiftBot#4821",b:"🎁 هدية ألعاب مجانية لك! سجّل الدخول بحسابك لاستلام الحزمة قبل أن تنتهي.",l:"free-game-gifts.example/claim",w:"هدايا مجانية مقابل تسجيل الدخول: طريقة لسرقة حسابات الألعاب.",g:["هدية مجانية","طلب تسجيل دخول","مرسل آلي"],t:"لا تُدخل بيانات حساباتك في مواقع الهدايا."},
+{ch:"email",p:1,f:"{shop} <legal@{shop:s}.example>",s:"تحديث سياسة الخصوصية",b:"يرجى مراجعة السياسة الجديدة وتأكيد بيانات حسابك.",l:"{shop:s}.account-review.example/confirm",w:"النطاق الحقيقي هو آخر جزء قبل أول شرطة مائلة: account-review.example، واسم المتجر مجرد تمويه.",g:["نطاق مموّه","طلب تأكيد بيانات"],t:"اقرأ الرابط من اليمين إلى اليسار: النطاق الحقيقي في نهايته."},
+{ch:"email",p:1,f:"إدارة المواقف <parking@city-fines.example>",s:"غرامة وقوف — امسح الرمز للدفع",b:"امسح رمز QR الموجود في الصورة لدفع {amt} ر.ع وتفادي المضاعفة.",a:"qr_payment.png",w:"رموز QR تُخفي الوجهة، وغرامة مفاجئة بمهلة ضاغطة.",g:["رمز QR يخفي الوجهة","غرامة مفاجئة"],t:"لا تمسح رموز QR من رسائل لم تتوقعها."},
+{ch:"email",p:1,f:"لجنة المنح <grants@scholar-award.example>",s:"تهانينا! مُنحتَ 5000 ر.ع",b:"لإتمام المنحة، سدّد رسوم معالجة 30 ر.ع أولاً.",w:"أنت لم تتقدّم لها، ولا توجد منحة حقيقية تطلب منك دفع مبلغ أولاً.",g:["جائزة لم تطلبها","دفع مقدّم"],t:"الجهات الحقيقية لا تطلب منك مالاً لتمنحك مالاً."},
+{ch:"wa",p:1,f:"مجموعة «استثمار الأذكياء»",b:"ضاعف أموالك 3 أضعاف في أسبوع واحد! الأماكن محدودة، سجّل الآن.",l:"invest-x3.example/join",w:"أرباح مضمونة وسريعة جداً هي علامة نصب استثماري.",g:["أرباح مضمونة","ضغط الأماكن المحدودة"],t:"لا يوجد استثمار مضمون الربح."},
+{ch:"email",p:1,f:"IT Support <it@campus-helpdesk.example>",s:"Password expiry notice",b:"ستنتهي صلاحية كلمة مرورك اليوم. سجّل دخولك لتجديدها فوراً.",l:"campus.example.edu.login-check.example",w:"النطاق الفعلي هو login-check.example واسم الجامعة في البداية مجرد تمويه.",g:["نطاق مموّه","استعجال","مرسل بنطاق مختلف"],t:"اكتب عنوان البوابة الرسمية بنفسك في المتصفح."},
+{ch:"email",p:1,f:"الدعم التقني <alert@pc-protect.example>",s:"جهازك مصاب بـ 5 فيروسات!",b:"حمّل أداة التنظيف المرفقة الآن أو اتصل برقم الدعم لإصلاح جهازك.",a:"CleanTool.exe",w:"التحذيرات المخيفة مع مرفق تنفيذي هي طريقة لتثبيت برمجيات خبيثة.",g:["تخويف","مرفق exe"],t:"برامج الحماية الحقيقية لا تُرسل أدواتها بالبريد."},
+{ch:"dm",p:1,f:"سارة — مسؤولة توظيف",b:"أعجبني ملفك! لإجراء المقابلة ثبّت هذا التطبيق على جهازك أولاً.",l:"interview-meet-app.example/download",w:"طلب تثبيت تطبيق من رابط خارجي قبل المقابلة طريقة لنشر برمجيات خبيثة.",g:["تثبيت تطبيق خارجي","مرسل غير موثّق"],t:"المقابلات تتم عبر منصات معروفة دون تثبيت تطبيقات غريبة."},
+{ch:"email",p:1,f:"المحاسبة <billing@invoice-center.example>",s:"فاتورة بقيمة {amt} ر.ع",b:"لإلغاء الفاتورة افتح المرفق.",a:"invoice_{code}.html",w:"فاتورة لم تطلبها ومرفق HTML يفتح عادةً صفحة تسجيل دخول مزيفة.",g:["فاتورة مجهولة","مرفق html"],t:"لا تفتح مرفقات من رسائل لم تتوقعها."},
+{ch:"sms",p:1,f:"مخالفات المرور",b:"لديك مخالفة بقيمة 25 ر.ع. ادفع خلال 24 ساعة لتفادي مضاعفة الغرامة.",l:"traffic-fines-pay.example",w:"نطاق الدفع غير حكومي ومهلة ضاغطة.",g:["نطاق غير حكومي","مهلة ضاغطة"],t:"افحص المخالفات من التطبيق الحكومي الرسمي."},
+{ch:"wa",p:1,f:"رقم غير محفوظ",b:"عفواً، حوّلتُ لك مبلغاً بالخطأ. أعده لي من فضلك 🙏",w:"غالباً إيصال مزيف أو تحويل مشبوه. تحقق من رصيدك من تطبيق البنك قبل أي إجراء.",g:["تحويل لم تستلمه","ضغط عاطفي"],t:"لا تعد مبلغاً قبل أن تتأكد أنه وصلك فعلاً من البنك."},
+{ch:"email",p:1,f:"مشاركة ملفات <no-reply@docs-share.example>",s:"شارك معك أحدهم ملفاً",b:"سجّل دخولك لعرض «الميزانية_النهائية».",l:"docs-share-view.example/sign-in",x:"لا تعرف من أرسله",w:"طلب تسجيل دخول لمشاهدة ملف من مجهول: صفحة مزيفة لسرقة كلمة المرور.",g:["مرسل مجهول","طلب تسجيل دخول"],t:"إن لم تتوقع الملف، تجاهله."},
+{ch:"email",p:1,f:"سحب المهرجان <draw@festival-gifts.example>",s:"ربحت جائزة المهرجان الكبرى",b:"أدخل رقم بطاقتك للتحقق من عمرك واستلام الجائزة.",l:"festival-gifts.example/claim",w:"لم تشارك في أي سحب، وطلب رقم البطاقة بحجة التحقق من العمر خدعة.",g:["جائزة غير متوقعة","طلب رقم بطاقة"],t:"لا تعطِ رقم بطاقتك لاستلام جائزة."},
+{ch:"dm",p:1,f:"مستخدم مجهول",b:"هل هذا أنت في هذا الفيديو؟! 😱 شاهده قبل أن يُحذف.",l:"watch-video-now.example/v",w:"فضول وفزع لدفعك للضغط على رابط خبيث.",g:["إثارة الفضول","مرسل مجهول"],t:"رسائل «هل هذا أنت» من مجهولين تجاهلها وبلّغ عنها."},
+{ch:"email",p:1,f:"بنك الواحة <security@0asisbank.example>",s:"حدّث بياناتك الأمنية",b:"لحماية حسابك، حدّث بياناتك الأمنية الآن.",l:"0asisbank.example/secure",w:"النطاق يستخدم الصفر 0 بدل الحرف o ليبدو كالأصل.",g:["حروف مموّهة","طلب تحديث بيانات"],t:"تأمّل النطاق حرفاً حرفاً: 0 وO وl و1 يتشابهون."},
+{ch:"email",p:1,f:"المورّد <accounts@supplier-co.example>",s:"تغيير رقم الحساب البنكي",b:"يرجى تحويل الدفعة القادمة إلى حسابنا الجديد المرفق، وتجاهلوا الحساب القديم.",x:"لم يتصل بك المورّد بهذا الشأن من قبل",w:"تغيير بيانات الدفع عبر البريد فقط هو احتيال معروف يُسمّى اختراق البريد التجاري.",g:["تغيير بيانات الدفع","لا تأكيد هاتفي"],t:"أكّد أي تغيير في الحسابات بمكالمة على رقم معروف."},
+{ch:"sms",p:1,f:"خدمات حكومية",b:"سيتم إيقاف حسابك الحكومي. حدّث بيانات الهوية الآن.",l:"gov-id-update.example",w:"نطاق غير حكومي وتهديد بالإيقاف لجمع بيانات الهوية.",g:["تهديد بالإيقاف","نطاق غير رسمي"],t:"الخدمات الحكومية الحقيقية تُنجز من تطبيقاتها ومواقعها الرسمية."},
+{ch:"email",p:1,f:"عمر — مؤتمر التقنية",s:"العرض الذي وعدتك به",b:"مرفق العرض التقديمي كما اتفقنا.",a:"Presentation.pdf.scr",x:"لا تعرف شخصاً بهذا الاسم",w:"الامتداد scr ملف تشغيلي يتنكّر في هيئة PDF، والمرسل لا تعرفه.",g:["امتداد مزدوج","مرسل مجهول"],t:"لا تفتح مرفقات من أشخاص لا تعرفهم."},
+{ch:"wa",p:1,f:"{n}",b:"أرسلت لك رمز واتساب بالخطأ، ممكن ترسله لي بسرعة؟",w:"هذه حيلة للاستيلاء على حسابك: الرمز الذي وصلك هو لحسابك أنت.",g:["طلب رمز تحقق","استعجال"],t:"لا ترسل أي رمز وصلك لأحد حتى لو كان صديقاً (قد يكون حسابه مخترقاً)."},
+{ch:"email",p:1,f:"خدمة البريد <admin@mailbox-help.example>",s:"صندوق بريدك ممتلئ",b:"رقّ سعة صندوقك الآن مجاناً وإلا ستتوقف الرسائل.",l:"mailbox-upgrade.example/now",w:"مزوّد بريدك لا يرسل لك روابط من نطاقات غريبة.",g:["نطاق غريب","تهديد بتوقف الخدمة"],t:"افحص السعة من إعدادات بريدك مباشرة."},
+{ch:"dm",p:1,f:"حماية الأسرة",b:"حمّل تطبيق مراقبة الأبناء المجاني من هنا (خارج المتجر الرسمي).",l:"apk-download.example/app.apk",w:"ملفات apk من خارج المتجر الرسمي قد تحتوي برمجيات تجسس.",g:["تطبيق خارج المتجر","ملف apk"],t:"ثبّت التطبيقات من المتاجر الرسمية فقط."},
+{ch:"wa",p:1,f:"+44 رقم دولي",b:"مرحباً! رأيت إعلانك. أريد الشراء، افتح هذا الرابط لتأكيد الدفع.",l:"secure-pay-check.example/{code}",w:"احتيال المشترين: الرابط يسرق بياناتك البنكية بحجة «تأكيد الدفع».",g:["رابط دفع من المشتري","رقم دولي مجهول"],t:"البيع الآمن يتم عبر وسيلة دفع تفتحها أنت، لا عبر رابط يرسله المشتري."},
+
+/* ---------- آمنة ---------- */
+{ch:"email",p:0,f:"IT Support – campus.example.edu",s:"Password expiry notice",b:"ستنتهي صلاحية كلمة مرورك اليوم. للتحقق من حسابك، افتح بوابة الطلاب الرسمية بكتابة عنوانها بنفسك في المتصفح.",l:"campus.example.edu",w:"لا يوجد رابط مشبوه، والرسالة تطلب منك الوصول إلى البوابة الرسمية بنفسك.",t:"تحقّق دائماً من عنوان المرسل ولا تفتح روابط غير متوقعة."},
+{ch:"sms",p:0,f:"{bank}",b:"رمز التحقق لعمليتك: {code}. لا تشاركه مع أحد — البنك لن يطلبه منك أبداً.",x:"كنت تُجري عملية دفع للتو",w:"الرسالة تعطيك رمزاً فقط ولا تطلب منك أي إجراء أو رابط، وتحذّرك من مشاركته.",t:"الرمز الذي طلبتَه أنت آمن، لكن لا تعطه لأحد."},
+{ch:"email",p:0,f:"{shop} <orders@{shop:s}.example>",s:"تم استلام طلبك رقم {code}",b:"شكراً لطلبك! يمكنك متابعة حالته من حسابك داخل التطبيق.",x:"طلبتَ منتجاً من المتجر قبل ساعة",w:"رسالة متوقعة من نطاق المتجر نفسه، لا روابط ولا طلب بيانات.",t:"قارن دائماً الرسالة بما فعلته فعلاً."},
+{ch:"email",p:0,f:"شؤون الطلبة <registrar@campus.example.edu>",s:"جدول الاختبارات النهائية",b:"نُشر الجدول على الموقع الرسمي للجامعة.",l:"campus.example.edu/exams",w:"المرسل والرابط على نطاق الجامعة الرسمي ولا تُطلب بيانات.",t:"الرابط الرسمي يمكنك أيضاً كتابته بنفسك."},
+{ch:"wa",p:0,f:"{n} (جهة اتصال محفوظة)",b:"هلا! وين قاعة المهرجان؟ أنا واقف عند المدخل 😄",x:"صديقك المحفوظ باسمه ويحادثك كل يوم",w:"رسالة عادية من صديق معروف، بلا روابط ولا طلبات مالية أو رموز.",t:"الأمان ليس شكّاً في الجميع، بل انتباه للعلامات."},
+{ch:"email",p:0,f:"نادي التقنية <news@campus.example.edu>",s:"نشرة النادي الأسبوعية",b:"ورش جديدة هذا الأسبوع. اطّلع على التفاصيل في صفحة النادي الرسمية.",l:"campus.example.edu/clubs",x:"اشتركت في النشرة بنفسك",w:"نشرة اشتركت بها من نطاق الجامعة الرسمي ولا طلب بيانات.",t:"النشرات المعروفة آمنة غالباً؛ تجنّب فقط الروابط الغريبة."},
+{ch:"sms",p:0,f:"{ship}",b:"وصلت شحنتك إلى مكتب البريد. رقم التتبع {code}. لا يلزم أي إجراء أو دفع.",x:"تنتظر طرداً هذه الأيام",w:"إشعار فقط بلا روابط ولا طلب دفع.",t:"الإشعارات التي لا تطلب منك شيئاً أقل خطراً."},
+{ch:"email",p:0,f:"{bank} <noreply@{bank:s}.example>",s:"تم تغيير كلمة المرور",b:"تم تغيير كلمة مرور حسابك. إن لم تكن أنت، افتح التطبيق الرسمي أو اتصل بالرقم المطبوع على بطاقتك.",x:"غيّرت كلمة المرور قبل دقائق",w:"إشعار بإجراء قمت به، ويوجّهك للتطبيق الرسمي بدل رابط.",t:"الرسالة الجيدة توجّهك للقنوات الرسمية لا لرابط."},
+{ch:"dm",p:0,f:"منسّق المهرجان (حساب موثّق)",b:"اجتماع المتطوعين غداً 10 صباحاً في القاعة 3. نراكم هناك!",x:"أنت متطوّع في المهرجان",w:"معلومة متوقعة من جهة معروفة بلا روابط أو طلبات.",t:"السياق المتوقع يزيد الثقة، لكن تحقّق دائماً من الحساب."},
+{ch:"email",p:0,f:"د. {n} <dr@campus.example.edu>",s:"محاضرة تعويضية",b:"ستقام المحاضرة التعويضية الخميس الساعة 12. تجد رابط الاجتماع في صفحة المقرر الرسمية.",l:"campus.example.edu/course",w:"مرسل من نطاق الجامعة ورابط رسمي دون طلب بيانات.",t:"افتح صفحة المقرر من موقعك المعتاد."},
+{ch:"email",p:0,f:"الشؤون المالية <fees@campus.example.edu>",s:"إيصال دفع الرسوم",b:"تم استلام دفعتك بنجاح. يمكنك الاطلاع على الإيصال داخل بوابتك الرسمية.",x:"دفعت الرسوم قبل قليل",w:"إشعار بعملية قمت بها من نطاق رسمي، ويوجّهك للبوابة الرسمية.",t:"قارن الرسائل بعملياتك الفعلية."},
+{ch:"sms",p:0,f:"عيادة الجامعة",b:"تذكير بموعدك غداً 9 ص. للتغيير اتصل بالرقم المحفوظ لديك.",x:"حجزت موعداً هذا الأسبوع",w:"تذكير بموعد حجزته، ويوجّهك لرقم تعرفه.",t:"الرسائل التي تحيلك لرقم تعرفه أصلاً أكثر أماناً."},
+{ch:"email",p:0,f:"{stream} <info@{stream:s}.example>",s:"تحديث الشروط",b:"حدّثنا شروط الخدمة. يمكنك قراءتها في إعدادات التطبيق. لا يلزمك أي إجراء.",x:"أنت مشترك في الخدمة منذ مدة",w:"إشعار عام من نطاق الخدمة بلا روابط ولا طلب بيانات.",t:"لا إجراء مطلوب = لا خطر هنا."},
+{ch:"wa",p:0,f:"أمي",b:"لا تنسَ الشاحن! وبالتوفيق في المهرجان ❤️",x:"جهة اتصال محفوظة",w:"رسالة شخصية عادية بلا روابط أو طلبات.",t:"ليست كل رسالة فخّاً؛ الأهم معرفة العلامات."},
+{ch:"email",p:0,f:"أمان الحساب <noreply@campus.example.edu>",s:"تسجيل دخول من جهاز جديد",b:"سُجّل دخول من جهاز جديد. إن كنت أنت فتجاهل الرسالة؛ وإلا غيّر كلمة المرور من الموقع الرسمي مباشرة.",x:"سجّلت الدخول من حاسوب جديد قبل قليل",w:"إشعار متوقع بلا رابط، ويوجّهك للموقع الرسمي عند الشك.",t:"فعّل التحقق بخطوتين لحماية أفضل."},
+{ch:"email",p:0,f:"لجنة المهرجان <festival@campus.example.edu>",s:"برنامج فعاليات الغد",b:"تجد جدول الأنشطة على صفحة المهرجان.",l:"campus.example.edu/festival",w:"نطاق الجامعة الرسمي ومحتوى معلوماتي.",t:"الجهات الرسمية تستخدم نطاقها المعروف."},
+{ch:"sms",p:0,f:"{tel}",b:"تم تفعيل باقتك الشهرية بنجاح.",x:"فعّلت الباقة قبل دقائق",w:"تأكيد لعملية قمت بها بلا روابط.",t:"قارن الرسائل بما فعلته أنت."},
+{ch:"email",p:0,f:"المكتبة <library@campus.example.edu>",s:"موعد إرجاع كتاب",b:"يستحق الكتاب الذي استعرته الإرجاع بعد 3 أيام.",l:"library.campus.example.edu",x:"استعرت كتاباً الأسبوع الماضي",w:"النطاق الفرعي library جزء من نطاق الجامعة الرسمي والرسالة متوقعة.",t:"النطاق الفرعي مقبول إذا كان النطاق الرئيسي رسمياً."},
+{ch:"email",p:0,f:"شؤون الطلبة <registrar@campus.example.edu>",s:"نُشرت درجاتك",b:"يمكنك الاطلاع على درجاتك في بوابة الطلاب.",l:"portal.campus.example.edu/grades",w:"النطاق الفرعي portal تابع لـ campus.example.edu الرسمي والرسالة متوقعة.",t:"الأفضل مع ذلك أن تفتح البوابة بنفسك من المفضلة."},
+{ch:"email",p:0,f:"{bank} <statements@{bank:s}.example>",s:"كشف حسابك الشهري جاهز",b:"كشف الحساب متاح الآن داخل تطبيق البنك.",w:"إشعار بلا رابط يوجّهك لتطبيق البنك الرسمي.",t:"الجهة الموثوقة توجّهك لتطبيقها بدل رابط."},
+{ch:"sms",p:0,f:"{shop}",b:"كوبون خصم 10% صالح أسبوعاً داخل المتجر. لا يلزم أي رابط أو بيانات.",x:"اشتركت في عروض المتجر",w:"عرض بسيط بلا روابط ولا طلب بيانات.",t:"العروض المعقولة بلا طلبات أقل ريبة."},
+{ch:"email",p:0,f:"الدعم <support@campus.example.edu>",s:"تم استلام طلب الدعم رقم {code}",b:"سنرد عليك خلال 48 ساعة.",x:"فتحت طلب دعم اليوم",w:"رد آلي متوقع من نطاق رسمي على طلب قدمتَه.",t:"قارن الرسالة بما طلبته."},
+{ch:"wa",p:0,f:"مجموعة نادي الشطرنج",b:"تذكير: لقاء النادي الخميس 5 مساءً في المبنى B.",x:"أنت عضو في المجموعة",w:"معلومة عادية في مجموعة تعرفها بلا روابط.",t:"انتبه فقط إن ظهر رابط أو طلب غريب."},
+{ch:"email",p:0,f:"المختبرات <labs@campus.example.edu>",s:"تأكيد حجز المختبر",b:"تم تأكيد حجزك الأربعاء الساعة 2 ظهراً.",x:"حجزت المختبر بنفسك",w:"تأكيد متوقع من نطاق رسمي بلا طلب بيانات.",t:"الحجوزات التي قمت بها تعرفها."},
+{ch:"email",p:0,f:"نادي التصوير <photo@campus.example.edu>",s:"شهادة مشاركتك",b:"مرفق شهادة المشاركة بصيغة PDF. شكراً لمشاركتك!",a:"شهادة_المشاركة.pdf",x:"شاركت فعلاً ورئيس النادي معروف لك",w:"مرفق PDF حقيقي متوقع من جهة معروفة ونطاق رسمي.",t:"تأكد من الامتداد الأخير قبل الفتح."},
+{ch:"sms",p:0,f:"{bank}",b:"تم سحب {amt} ر.ع من بطاقتك لدى {shop}.",x:"اشتريت من المتجر للتو",w:"إشعار بعملية قمت بها، بلا رابط ولا طلب.",t:"قارن بين التنبيه وعملياتك؛ إن لم تعرفها اتصل بالبنك مباشرة."},
+{ch:"email",p:0,f:"لجنة المهرجان <festival@campus.example.edu>",s:"تم تسجيلك في المهرجان",b:"رمز تذكرتك: {code}. أحضره معك عند البوابة.",x:"سجّلت بنفسك قبل أيام",w:"تأكيد تسجيل قمت به، ويعطيك رمز تذكرة لا يطلب منك شيئاً.",t:"رمز التذكرة لا يعطي صلاحية على حسابك."},
+{ch:"dm",p:0,f:"{bank} (حساب موثّق)",b:"تنبيه توعوي: لا تشارك كلمة المرور أو رمز التحقق مع أي أحد، حتى لو ادّعى أنه من البنك.",w:"رسالة توعوية من حساب موثّق بلا روابط ولا طلب.",t:"الرسالة الجيدة تحميك ولا تطلب منك شيئاً."},
+{ch:"email",p:0,f:"زميلك في المشروع <team@campus.example.edu>",s:"ملاحظات اجتماع اليوم",b:"مرفقة ملاحظات الاجتماع في مجلد الفريق المشترك.",l:"campus.example.edu/teams/notes",x:"كنتم في اجتماع قبل ساعة",w:"رسالة من زميل معروف من نطاق الجامعة ورابط رسمي.",t:"السياق المتوقع جزء مهم من التقييم."},
+{ch:"sms",p:0,f:"{ship}",b:"سيصلك الطرد غداً بين 4 و6 مساءً. لتغيير الموعد اتصل بالرقم المطبوع على فاتورتك.",x:"تنتظر طرداً",w:"إشعار توصيل يوجّهك لرقم تعرفه لا رابط.",t:"الرسالة الآمنة تحيلك لقناة تعرفها أصلاً."}
+];
+
+/* ===== أدوات ===== */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const mem={};
+function sget(k){try{const r=localStorage.getItem("phq_"+k);if(r!=null)return JSON.parse(r)}catch(e){}return mem[k]??null}
+function sset(k,v){mem[k]=v;try{localStorage.setItem("phq_"+k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fill(it){
+  const ch={};
+  const sub=s=>!s?s:s.replace(/\{(\w+)(:s)?\}/g,(m,k,sl)=>{
+    if(POOLS[k]){if(ch[k]==null)ch[k]=Math.floor(Math.random()*POOLS[k].length);return POOLS[k][ch[k]][sl?1:0]}
+    if(k==="code"){if(!ch.code)ch.code=String(Math.floor(1e5+Math.random()*9e5));return ch.code}
+    if(k==="amt"){if(!ch.amt)ch.amt=rnd(AMTS);return ch.amt}
+    if(k==="n"){if(!ch.n)ch.n=rnd(NAMES);return ch.n}
+    return m});
+  const o={...it};["f","s","b","l","a","x","w","t"].forEach(k=>{if(o[k])o[k]=sub(o[k])});return o}
+
+function buildDeck(len){
+  const seen=new Set(sget("seen")||[]);
+  const all=ITEMS.map((_,i)=>i);
+  const ph=all.filter(i=>ITEMS[i].p),sf=all.filter(i=>!ITEMS[i].p);
+  const nP=Math.min(len-2,Math.max(2,Math.round(len/2)+Math.floor(Math.random()*3)-1));
+  const take=(pool,n)=>{
+    let out=shuffle(pool.filter(i=>!seen.has(i))).slice(0,n);
+    if(out.length<n){pool.forEach(i=>seen.delete(i));out=out.concat(shuffle(pool.filter(i=>!out.includes(i))).slice(0,n-out.length))}
+    return out};
+  const pick=[...take(ph,nP),...take(sf,len-nP)];
+  pick.forEach(i=>seen.add(i));sset("seen",[...seen]);
+  return shuffle(pick).map(i=>fill(ITEMS[i]));
+}
+
+/* ===== الحالة ===== */
+const CH={email:"📧 بريد إلكتروني",sms:"💬 رسالة نصية",wa:"🟢 واتساب",dm:"📱 رسالة خاصة"};
+const TIME=25;
+let S={len:10,timer:true,name:"",deck:[],i:0,score:0,streak:0,ok:0,missed:[],t0:0,tid:0,done:false};
+
+/* ===== الشاشة الرئيسية ===== */
+const LENS=[6,10,15];
+function renderChips(){
+  const box=$("lenChips");box.innerHTML="";
+  LENS.forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n+" مهام";b.setAttribute("aria-pressed",String(n===S.len));
+    b.onclick=()=>{S.len=n;renderChips();renderLB()};box.appendChild(b)});
+}
+function renderLB(){
+  const all=(sget("lb")||[]).filter(e=>e.len===S.len).sort((a,b)=>b.s-a.s||a.t-b.t).slice(0,8);
+  $("lbLen").textContent="(جولة "+S.len+" مهام)";
+  const ol=$("lbList");ol.innerHTML="";
+  if(!all.length){const li=document.createElement("li");li.textContent="لا نتائج بعد — كن الأول!";ol.appendChild(li);return}
+  all.forEach((e,i)=>{const li=document.createElement("li");const a=document.createElement("span");a.textContent=(i+1)+". "+e.n;const b=document.createElement("b");b.textContent=e.s+" نقطة";li.append(a,b);ol.appendChild(li)});
+}
+$("bankNote").textContent="في اللعبة "+ITEMS.length+" رسالة تدريبية، وتُختار عشوائياً دون تكرار، وتتبدّل الأسماء والنطاقات والأرقام في كل جولة.";
+$("timerChip").onclick=e=>{S.timer=!S.timer;e.currentTarget.setAttribute("aria-pressed",String(S.timer));e.currentTarget.textContent=S.timer?"⏱️ المؤقّت مفعّل":"⏱️ المؤقّت متوقف"};
+let lbArm=false;
+$("lbReset").onclick=e=>{if(!lbArm){lbArm=true;e.currentTarget.textContent="اضغط مرة أخرى للتأكيد";setTimeout(()=>{lbArm=false;$("lbReset").textContent="مسح اللوحة"},3000);return}
+  sset("lb",[]);lbArm=false;e.currentTarget.textContent="مسح اللوحة";renderLB()};
+
+function show(id){["start","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0)}
+
+$("go").onclick=startRound;
+$("again").onclick=startRound;
+$("newp").onclick=()=>{$("pname").value="";show("start");renderLB()};
+
+function startRound(){
+  S.name=($("pname").value||"").trim()||"لاعب مجهول";
+  S.deck=buildDeck(S.len);S.i=0;S.score=0;S.streak=0;S.ok=0;S.missed=[];
+  show("game");loadTask();
+}
+
+/* ===== المهمة ===== */
+function row(label,val,bold){const d=document.createElement("div");d.className="row";const s=document.createElement("small");s.textContent=label;const v=document.createElement(bold?"b":"span");const bd=document.createElement("bdi");bd.textContent=val;v.appendChild(bd);d.append(s,v);return d}
+function loadTask(){
+  const it=S.deck[S.i];S.done=false;
+  $("stTask").textContent="المهمة "+(S.i+1)+" من "+S.len;
+  $("stScore").textContent="⭐ "+S.score+" نقطة"+(S.streak>=3?"  🔥"+S.streak:"");
+  $("pbar").style.width=(S.i/S.len*100)+"%";
+  const m=$("msg");m.innerHTML="";
+  const h=document.createElement("div");h.className="mh";
+  const t=document.createElement("span");t.className="tag";t.textContent="NEW MESSAGE";
+  const st=document.createElement("strong");st.textContent=CH[it.ch];
+  h.append(t,st);m.appendChild(h);
+  m.appendChild(row("المرسل / FROM",it.f,true));
+  if(it.s)m.appendChild(row("الموضوع / SUBJECT",it.s,false));
+  const b=document.createElement("p");b.className="body";b.textContent=it.b;m.appendChild(b);
+  if(it.a){const a=document.createElement("div");a.className="att";a.textContent="📎 "+it.a;m.appendChild(a)}
+  if(it.l){const s=document.createElement("small");s.style.cssText="color:var(--mu);display:block;margin:10px 0 6px";s.textContent="الرابط / LINK";const l=document.createElement("div");l.className="lnk";l.textContent=it.l;m.append(s,l)}
+  if(it.x){const c=document.createElement("div");c.className="ctx";c.textContent="💡 السياق: "+it.x;m.appendChild(c)}
+  $("fb").innerHTML="";$("next").classList.add("hidden");
+  ["bSafe","bPhish"].forEach(i=>{const b=$(i);b.disabled=false;b.classList.remove("pick")});
+  $("tbarWrap").classList.toggle("hidden",!S.timer);
+  clearInterval(S.tid);S.t0=Date.now();
+  if(S.timer){$("tbar").style.width="100%";S.tid=setInterval(tick,100)}
+}
+function tick(){
+  const left=TIME-(Date.now()-S.t0)/1000;
+  $("tbar").style.width=Math.max(0,left/TIME*100)+"%";
+  if(left<=0){clearInterval(S.tid);answer(null)}
+}
+$("bSafe").onclick=()=>answer("safe");
+$("bPhish").onclick=()=>answer("phish");
+document.addEventListener("keydown",e=>{
+  if($("game").classList.contains("hidden"))return;
+  if(!S.done){if(e.key==="1")answer("safe");if(e.key==="2")answer("phish")}
+  else if(e.key==="Enter"&&document.activeElement!==$("next"))$("next").click();
+});
+
+function answer(choice){
+  if(S.done)return;S.done=true;clearInterval(S.tid);
+  const it=S.deck[S.i];const truth=it.p?"phish":"safe";
+  const good=choice===truth;
+  const left=S.timer?Math.max(0,TIME-(Date.now()-S.t0)/1000):TIME/2;
+  let pts=0;
+  if(good){S.streak++;S.ok++;pts=10+Math.round(left/TIME*5)+(S.streak>=3?3:0);S.score+=pts}
+  else{S.streak=0;S.missed.push({it,choice})}
+  $("stScore").textContent="⭐ "+S.score+" نقطة"+(S.streak>=3?"  🔥"+S.streak:"");
+  ["bSafe","bPhish"].forEach(i=>$(i).disabled=true);
+  if(choice)$(choice==="safe"?"bSafe":"bPhish").classList.add("pick");
+  const fb=$("fb");fb.innerHTML="";
+  const box=document.createElement("div");box.className="fb"+(good?"":" bad");
+  const h=document.createElement("h3");
+  h.textContent=good?"✅ إجابة صحيحة! +"+pts+" نقطة":(choice===null?"⏰ انتهى الوقت":"❌ إجابة خاطئة");
+  const cl=document.createElement("p");const cb=document.createElement("b");
+  cb.textContent="التصنيف الصحيح: "+(it.p?"PHISHING — رسالة احتيالية":"SAFE — رسالة آمنة");cl.appendChild(cb);
+  const w=document.createElement("p");const wb=document.createElement("b");wb.textContent="لماذا؟ ";w.append(wb,document.createTextNode(it.w));
+  box.append(h,cl,w);
+  if(it.p&&it.g){const f=document.createElement("div");f.className="flags";it.g.forEach(x=>{const s=document.createElement("span");s.textContent="🚩 "+x;f.appendChild(s)});box.appendChild(f)}
+  const tp=document.createElement("p");tp.className="tip";tp.textContent="نصيحة: "+it.t;box.appendChild(tp);
+  fb.appendChild(box);
+  const nx=$("next");nx.classList.remove("hidden");
+  nx.textContent=S.i+1<S.len?"المهمة التالية ←":"عرض النتيجة 🏁";
+  nx.focus({preventScroll:false});
+}
+$("next").onclick=()=>{
+  if(S.i+1<S.len){S.i++;loadTask();window.scrollTo(0,0)}else finish();
+};
+
+/* ===== النتيجة ===== */
+function finish(){
+  const acc=Math.round(S.ok/S.len*100);
+  $("rScore").textContent=S.score+" ⭐";
+  let rank=acc>=95?"🏆 صيّاد أسطوري":acc>=80?"🥇 صيّاد محترف":acc>=60?"🥈 صيّاد متدرّب":"🎣 صيّاد مبتدئ — جرّب مرة أخرى";
+  $("rRank").textContent=rank;
+  $("rSub").textContent=S.name+" — أجبت صحيحاً على "+S.ok+" من "+S.len+" ("+acc+"%)";
+  const m=$("rMiss");m.innerHTML="";
+  if(S.missed.length){
+    const h=document.createElement("h3");h.textContent="📝 مراجعة أخطائك";m.appendChild(h);
+    S.missed.slice(0,5).forEach(x=>{const d=document.createElement("div");
+      const e=document.createElement("em");e.textContent=(x.it.p?"كانت احتيالاً: ":"كانت آمنة: ");
+      d.append(e,document.createTextNode((x.it.s||x.it.b.slice(0,50))+" — "+x.it.w));m.appendChild(d)});
+  }else{const p=document.createElement("p");p.className="sub";p.textContent="ممتاز! لم تخطئ في أي رسالة 👏";m.appendChild(p)}
+  const lb=sget("lb")||[];lb.push({n:S.name,s:S.score,len:S.len,t:Date.now()});sset("lb",lb.slice(-200));
+  show("result");
+}
+
+renderChips();renderLB();
+</script>
+</body>
+</html>
